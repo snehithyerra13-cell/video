@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Stream - StreamForge</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- HLS.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            darkBase: '#0b0c10',
+            darkCard: '#15161e',
+            darkHover: '#1f202c',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBase min-h-screen flex flex-col">
+
+  <!-- Header Placeholder -->
+  <header id="header-placeholder"></header>
+
+  <!-- Main Layout -->
+  <div class="flex flex-1">
+    
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar-placeholder"></aside>
+
+    <!-- Video Page Content -->
+    <main class="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Video Player & Discussion Section (2 cols on large screen) -->
+      <section class="lg:col-span-2 space-y-6">
+        
+        <!-- HTML5 Video Player Container -->
+        <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-slate-900/60">
+          <video id="video-player" controls class="w-full h-full" poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80"></video>
+        </div>
+
+        <!-- Video Metadata Controls -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap justify-between items-start gap-4">
+            <h1 id="video-title" class="text-xl md:text-2xl font-extrabold text-white leading-tight flex-1 min-w-[280px]">Loading title...</h1>
+            
+            <!-- Player Quality Control -->
+            <div class="flex items-center gap-2">
+              <label for="quality-selector" class="text-xs text-slate-400 font-semibold">Quality:</label>
+              <select id="quality-selector" class="bg-slate-950 border border-slate-800 text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-purple-600">
+                <option value="-1">Auto</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Creator Profile info and Buttons -->
+          <div class="flex flex-wrap justify-between items-center gap-4 py-3 border-y border-slate-900">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-purple-900 border border-purple-600 text-white font-bold flex items-center justify-center text-sm shadow-md">
+                C
+              </div>
+              <div>
+                <p id="uploader-name" class="text-sm font-bold text-white">Creator</p>
+                <p class="text-[10px] text-purple-400 font-semibold">Uploader</p>
+              </div>
+            </div>
+
+            <!-- Interaction buttons -->
+            <div class="flex items-center gap-2">
+              <!-- Like Button -->
+              <button id="like-btn" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 font-semibold py-2 px-4 rounded-full text-xs transition-all">
+                <svg id="like-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.708a2 2 0 011.94 2.515l-1.42 5.683A2 2 0 0117.29 20H8.084a2 2 0 01-1.96-1.585L4.544 10.42a2 2 0 011.96-2.415h4.89l.863-3.454a1.002 1.002 0 011.96.386L14 10z"></path></svg>
+                <span>Like</span>
+              </button>
+              
+              <!-- Share Button -->
+              <button id="share-btn" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 font-semibold py-2 px-4 rounded-full text-xs transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 10.742l4.636-2.318m0 0a3 3 0 102.267-4.135m-2.267 4.135a3 3 0 11-2.267 4.136m2.267-4.136l-4.636 2.318m0 0a3 3 0 10-2.267-4.135m2.267 4.135a3 3 0 112.267 4.136"></path></svg>
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Description Card -->
+          <div class="bg-slate-950/40 border border-slate-900 rounded-2xl p-4 text-sm space-y-2">
+            <p id="video-views-date" class="font-bold text-white text-xs text-slate-300">0 views • Date</p>
+            <p id="video-description" class="text-slate-400 text-xs leading-relaxed whitespace-pre-wrap">Loading description...</p>
+          </div>
+        </div>
+
+        <!-- Discussion Board -->
+        <div class="space-y-6">
+          <h3 class="text-base font-extrabold text-white tracking-tight border-b border-slate-900 pb-3">Comments</h3>
+          
+          <!-- Post Comment Form -->
+          <form id="comment-form" class="flex gap-4">
+            <div class="h-10 w-10 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center text-sm flex-shrink-0">
+              ME
+            </div>
+            <div class="flex-1 flex flex-col gap-2">
+              <input type="text" id="comment-input" placeholder="Add a public comment..." 
+                     class="w-full bg-slate-950 border border-slate-900 focus:border-purple-500 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none transition-all">
+              <button type="submit" class="self-end bg-gradient-accent hover:opacity-90 text-white text-xs font-semibold py-2 px-4 rounded-full shadow-md">
+                Comment
+              </button>
+            </div>
+          </form>
+
+          <!-- Comments Feed -->
+          <div id="comments-list" class="space-y-4">
+            <!-- Comments loaded dynamically -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Related Streams Sidebar -->
+      <section class="space-y-4 lg:col-span-1 border-t lg:border-t-0 lg:border-l border-slate-900/60 lg:pl-6 pt-6 lg:pt-0">
+        <h3 class="text-base font-extrabold text-white tracking-tight mb-4">Related Streams</h3>
+        <div id="related-videos-container" class="flex flex-col gap-3">
+          <!-- Recommendations loaded dynamically -->
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/video-player.js"></script>
+</body>
+</html>

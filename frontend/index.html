@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamForge - Video Streaming Platform</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            darkBase: '#0b0c10',
+            darkCard: '#15161e',
+            darkHover: '#1f202c',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBase min-h-screen flex flex-col">
+
+  <!-- Header Placeholder -->
+  <header id="header-placeholder"></header>
+
+  <!-- Main Layout -->
+  <div class="flex flex-1">
+    
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar-placeholder"></aside>
+
+    <!-- Content Feed -->
+    <main class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full">
+      
+      <!-- Page Title -->
+      <h2 id="page-title" class="text-xl md:text-2xl font-extrabold text-white tracking-tight mb-6 md:mb-8">Latest Uploads</h2>
+
+      <!-- Videos Grid -->
+      <div id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Videos will be dynamically injected here -->
+      </div>
+
+      <!-- Infinite Scroll Trigger -->
+      <div id="load-more-trigger" class="w-full flex justify-center py-10">
+        <div class="w-8 h-8 border-4 border-t-purple-600 border-slate-900 rounded-full animate-spin"></div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

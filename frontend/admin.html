@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - StreamForge</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            darkBase: '#0b0c10',
+            darkCard: '#15161e',
+            darkHover: '#1f202c',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBase min-h-screen flex flex-col">
+
+  <!-- Header Placeholder -->
+  <header id="header-placeholder"></header>
+
+  <!-- Main Layout -->
+  <div class="flex flex-1">
+    
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar-placeholder"></aside>
+
+    <!-- Admin Panel Content -->
+    <main class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full space-y-8">
+      
+      <div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-white tracking-tight">Admin Dashboard</h2>
+        <p class="text-xs text-slate-400 mt-1">Platform statistics and processing metrics</p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Total Users Card -->
+        <div class="glass-panel p-6 rounded-2xl flex items-center justify-between border border-slate-900/60 card-hover shadow-lg">
+          <div>
+            <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">Total Users</p>
+            <p id="total-users" class="text-3xl font-extrabold text-white">0</p>
+          </div>
+          <div class="p-3 bg-purple-950/40 text-purple-400 rounded-xl border border-purple-900/30">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          </div>
+        </div>
+
+        <!-- Total Videos Card -->
+        <div class="glass-panel p-6 rounded-2xl flex items-center justify-between border border-slate-900/60 card-hover shadow-lg">
+          <div>
+            <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">Total Videos</p>
+            <p id="total-videos" class="text-3xl font-extrabold text-white">0</p>
+          </div>
+          <div class="p-3 bg-blue-950/40 text-blue-400 rounded-xl border border-blue-900/30">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          </div>
+        </div>
+
+        <!-- Processing Videos Card -->
+        <div class="glass-panel p-6 rounded-2xl flex items-center justify-between border border-slate-900/60 card-hover shadow-lg">
+          <div>
+            <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">Processing</p>
+            <p id="processing-videos" class="text-3xl font-extrabold text-yellow-400 animate-pulse">0</p>
+          </div>
+          <div class="p-3 bg-yellow-950/40 text-yellow-400 rounded-xl border border-yellow-900/30">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path></svg>
+          </div>
+        </div>
+
+        <!-- Failed Videos Card -->
+        <div class="glass-panel p-6 rounded-2xl flex items-center justify-between border border-slate-900/60 card-hover shadow-lg">
+          <div>
+            <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">Failed</p>
+            <p id="failed-videos" class="text-3xl font-extrabold text-rose-500">0</p>
+          </div>
+          <div class="p-3 bg-rose-950/40 text-rose-500 rounded-xl border border-rose-900/30">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Extra detailed breakdown -->
+      <section class="glass-panel p-6 rounded-3xl border border-slate-900/60 shadow-lg">
+        <h3 class="text-base font-bold text-white mb-4">Service Status Breakdown</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 text-sm">
+          <div class="p-4 rounded-xl bg-slate-950/40 border border-slate-900 flex justify-between items-center">
+            <span class="text-slate-400 font-semibold">Active Ready Stream Feeds:</span>
+            <span id="ready-videos" class="text-emerald-400 font-extrabold text-base">0</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/40 border border-slate-900 flex justify-between items-center">
+            <span class="text-slate-400 font-semibold">Relational Database:</span>
+            <span class="text-emerald-400 font-bold">Online</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/40 border border-slate-900 flex justify-between items-center">
+            <span class="text-slate-400 font-semibold">Redis View Cache:</span>
+            <span class="text-emerald-400 font-bold">Online</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

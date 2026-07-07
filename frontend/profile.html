@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - StreamForge</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            darkBase: '#0b0c10',
+            darkCard: '#15161e',
+            darkHover: '#1f202c',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBase min-h-screen flex flex-col">
+
+  <!-- Header Placeholder -->
+  <header id="header-placeholder"></header>
+
+  <!-- Main Layout -->
+  <div class="flex flex-1">
+    
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar-placeholder"></aside>
+
+    <!-- Profile Dashboard -->
+    <main class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full space-y-8">
+      
+      <!-- Profile Header Summary -->
+      <section class="glass-panel rounded-3xl p-6 md:p-8 flex flex-wrap items-center justify-between gap-6 border border-slate-900/60 fade-in">
+        <div class="flex items-center gap-5">
+          <div class="h-20 w-20 rounded-full bg-gradient-accent flex items-center justify-center font-bold text-white text-3xl shadow-xl">
+            U
+          </div>
+          <div>
+            <h2 id="username-header" class="text-xl md:text-2xl font-extrabold text-white tracking-tight">Username</h2>
+            <p id="email-header" class="text-sm text-slate-400">user@example.com</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs Navigation -->
+      <section class="space-y-6">
+        <div class="border-b border-slate-900 flex gap-6 text-sm font-semibold overflow-x-auto pb-px">
+          <button class="tab-btn pb-3 px-1 border-b-2 border-purple-500 text-purple-500 hover:text-white transition-all whitespace-nowrap" data-tab="my-videos">
+            My Videos
+          </button>
+          <button class="tab-btn pb-3 px-1 border-b-2 border-transparent text-slate-400 hover:text-white transition-all whitespace-nowrap" data-tab="watch-history">
+            Watch History
+          </button>
+          <button class="tab-btn pb-3 px-1 border-b-2 border-transparent text-slate-400 hover:text-white transition-all whitespace-nowrap" data-tab="liked-videos">
+            Liked Videos
+          </button>
+        </div>
+
+        <!-- Tab Content Grids -->
+        <div>
+          <!-- My Videos -->
+          <div id="my-videos-tab" class="tab-content grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Loaded dynamically -->
+          </div>
+
+          <!-- Watch History -->
+          <div id="watch-history-tab" class="tab-content hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Loaded dynamically -->
+          </div>
+
+          <!-- Liked Videos -->
+          <div id="liked-videos-tab" class="tab-content hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>
